@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyPlan – Student Schedule Manager</title>
+  <meta name="theme-color" content="#f28c28">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("studyplan-theme")==="dark"?"dark":"light"}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/mylogo.svg">
+  <link rel="icon" type="image/png" href="assets/mylogo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/mylogo-192.png">
+  <link rel="apple-touch-icon" href="assets/mylogo-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand"><img class="logo" src="assets/mylogo.svg" alt="My logo">StudyPlan</div>
+      <nav>
+        <button class="nav" data-act="nav" data-view="dashboard"><i data-i="home"></i>Dashboard</button>
+        <button class="nav" data-act="nav" data-view="schedule"><i data-i="clock"></i>My Schedule</button>
+        <button class="nav" data-act="nav" data-view="timetable"><i data-i="grid"></i>Weekly Timetable</button>
+        <button class="nav" data-act="nav" data-view="subjects"><i data-i="book"></i>Subjects</button>
+        <button class="nav" data-act="nav" data-view="tasks"><i data-i="check"></i>Tasks &amp; Assignments</button>
+        <button class="nav" data-act="nav" data-view="calendar"><i data-i="cal"></i>Calendar</button>
+        <button class="nav" data-act="nav" data-view="settings"><i data-i="gear"></i>Settings</button>
+      </nav>
+      <button class="nav logout" data-act="logout"><i data-i="logout"></i>Logout</button>
+    </aside>
+    <div class="scrim" data-act="menu"></div>
+
+    <!-- Main area -->
+    <div class="main">
+      <header class="top">
+        <button class="icon-btn menu-btn" data-act="menu" aria-label="Open menu"><i data-i="menu"></i></button>
+        <div class="welcome">
+          <h1 id="greet"></h1>
+          <p id="today"></p>
+        </div>
+        <div class="top-right">
+          <button class="icon-btn" id="themeBtn" data-act="theme" aria-label="Switch between light and dark mode"><i data-i="sun"></i></button>
+          <button class="icon-btn" data-act="notif" aria-label="Notifications"><i data-i="bell"></i><span id="dot" class="dot" hidden></span></button>
+          <div class="profile"><span id="avatar" class="avatar"></span><span id="uname" class="uname"></span></div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view" id="v-dashboard"></section>
+        <section class="view" id="v-schedule"></section>
+        <section class="view" id="v-timetable"></section>
+        <section class="view" id="v-subjects"></section>
+        <section class="view" id="v-tasks"></section>
+        <section class="view" id="v-calendar"></section>
+        <section class="view" id="v-settings"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Signed-out screen -->
+  <div id="bye" class="bye" hidden>
+    <div class="bye-card">
+      <img class="logo" src="assets/mylogo.svg" alt="My logo">
+      <h2>You're signed out</h2>
+      <p>Your schedule is saved on this device.</p>
+      <button class="btn" data-act="login">Sign back in</button>
+    </div>
+  </div>
+
+  <!-- Form modal -->
+  <div id="modal" class="overlay">
+    <form id="mForm" class="dialog" novalidate>
+      <h3 id="mTitle"></h3>
+      <div id="mBody"></div>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-act="close">Cancel</button>
+        <button type="submit" id="mSave" class="btn">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Confirm dialog -->
+  <div id="confirm" class="overlay">
+    <div class="dialog small">
+      <h3>Are you sure?</h3>
+      <p id="cMsg"></p>
+      <div class="actions">
+        <button class="btn ghost" data-act="close">Cancel</button>
+        <button id="cYes" class="btn danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
